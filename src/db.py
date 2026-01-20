@@ -47,3 +47,15 @@ def upsert(chunks: Iterable[EmbeddedChunk]):
             for idx, echunk in enumerate(chunks)
         ],
     )
+
+def retrieve(
+    embedding: List[float], limit: int = 200, score_threshold: float = 0.3
+) -> List[models.ScoredPoint]:
+    response = client.query_points(
+        collection_name=collection_name,
+        query=embedding,
+        limit=limit,
+        score_threshold=score_threshold,
+    )
+
+    return response.points
