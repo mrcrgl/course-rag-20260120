@@ -1,0 +1,4 @@
+qdrant_client
+numpy
+dotenv
+openai
