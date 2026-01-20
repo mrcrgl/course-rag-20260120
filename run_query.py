@@ -11,6 +11,10 @@ def main():
         if data == "exit":
             break
 
+        if data == "":
+            print("$ Available commands: exit")
+            continue
+
         embedded_query = embed(data)
         points = db.retrieve(embedding=embedded_query, score_threshold=0.4, limit=200)
 
